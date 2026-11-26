@@ -1,61 +1,54 @@
 \version "2.24.0"
 
 \header {
-  title = "Au clair de la lune"
-  tagline = ""
+  title = \markup \magnify #1.5 "Au Clair de la Lune"
+  subtitle = \markup \magnify #1.2 "Acompanhamento em Cordas Soltas"
+  tagline = ##f
 }
 
-violaUm = \relative c' {
+% Alterar o tamanho global da pauta e das notas (padrão é 20)
+#(set-global-staff-size 28)
+
+violaIniciacao = {
   \clef alto
   \key d \major
   \time 4/4
-  
-  % Aumenta o tamanho das notas e da pauta em 30% para facilitar a focagem visual
-  \magnifyStaff #1.3
+  \tempo "Moderato" 4 = 90
 
-  % Parte A (\downbow = arco para baixo ⊓  |  \upbow = arco para cima ∨)
-  d4-0\downbow d-0\upbow d-0\downbow e-1\upbow | fis2-2\downbow e-1\upbow | d4-0\downbow fis-2\upbow e-1\downbow e-1\upbow | d1-0\downbow | \break
-  
-  % Parte A Repete
-  d4-0\downbow d-0\upbow d-0\downbow e-1\upbow | fis2-2\downbow e-1\upbow | d4-0\downbow fis-2\upbow e-1\downbow e-1\upbow | d1-0\downbow | \break
-  
-  % Parte B
-  e4-1\downbow e-1\upbow e-1\downbow e-1\upbow | b2-4\downbow b-4\upbow | e4-1\downbow d-0\upbow cis-3\downbow b-4\upbow | a1-0\downbow | \break
-  
-  % Parte A Final
-  d4-0\downbow d-0\upbow d-0\downbow e-1\upbow | fis2-2\downbow e-1\upbow | d4-0\downbow fis-2\upbow e-1\downbow e-1\upbow | d1-0\downbow |
-  \bar "|."
-}
+  % --- Parte 1 ---
+  d'4\downbow^"0"_"ré" d'\upbow^"0"_"ré" a'\downbow^"0"_"lá" a'\upbow^"0"_"lá" |   
+  d'4\downbow^"0"_"ré" a'\upbow^"0"_"lá" d'2\downbow^"0"_"ré" |         
+  d'4\upbow^"0"_"ré" d'\downbow^"0"_"ré" a'\upbow^"0"_"lá" a'\downbow^"0"_"lá" |   
+  d'4\upbow^"0"_"ré" a'\downbow^"0"_"lá" d'2\upbow^"0"_"ré" \break    
 
-violaDois = {
-  \clef alto
-  \key d \major
-  \magnifyStaff #1.3
+  % --- Parte 2 (O Meio) ---
+  g4\downbow^"0"_"sol" g\upbow^"0"_"sol" g\downbow^"0"_"sol" g\upbow^"0"_"sol" |       
+  g4\downbow^"0"_"sol" g\upbow^"0"_"sol" a'2\downbow^"0"_"lá" |           
 
-  % Parte A: Tudo semínimas, as duas últimas em legato ( ) com indicação de arco e corda solta (0)
-  d'4-0\downbow d'-0\upbow a'-0\downbow a'-0\upbow | d'4-0\downbow a'-0\upbow d'4-0\downbow( d'4-0\upbow) | d'4-0 d'-0 a'-0 a'-0 | d'1-0 | 
+  % --- Parte 3 (Retorno) ---
+  d'4\upbow^"0"_"ré" d'\downbow^"0"_"ré" a'\upbow^"0"_"lá" a'\downbow^"0"_"lá" |   
+  d'4\upbow^"0"_"ré" a'\downbow^"0"_"lá" d'2\upbow^"0"_"ré" |
   
-  % Parte A Repete
-  d'4-0 d'-0 a'-0 a'-0 | d'4-0 a'-0 d'4-0( d'4-0) | d'4-0 d'-0 a'-0 a'-0 | d'1-0 | 
+  \bar "||"
   
-  % Parte B: 5 Sols semínimas seguidos, mantendo o ritmo e o legato
-  g4-0 g-0 g-0 g-0 | g4-0 a'-0 a'4-0( a'4-0) | g4-0 g-0 a'-0 a'-0 | a'1-0 | 
-  
-  % Parte A Final
-  d'4-0 d'-0 a'-0 a'-0 | d'4-0 a'-0 d'4-0( d'4-0) | d'4-0 d'-0 a'-0 a'-0 | d'1-0 | 
+  \once \override Score.RehearsalMark.break-visibility = #end-of-line-visible
+  \once \override Score.RehearsalMark.self-alignment-X = #RIGHT
+  \mark \markup \italic \magnify #1.2 "D.C. al Fine"
 }
 
 \score {
-  <<
-    \new Staff \with { instrumentName = "Viola 1 " } { \tempo "Andante" 4 = 85 \violaUm }
-    \new Staff \with { instrumentName = "Viola 2 " } { \violaDois }
-  >>
+  \new Staff \with {
+    instrumentName = "Viola"
+  } {
+    \violaIniciacao
+  }
   \layout {
-    % Deixa mais espaço vertical entre as pautas para o professor poder escrever notas se necessário
+    indent = 0\mm
     \context {
       \Score
-      \override StaffGrouper.staff-staff-spacing.basic-distance = #14
+      % Tornar os símbolos de arco e dedilhado maiores e bem visíveis
+      \override Script.font-size = #3
+      \override TextScript.font-size = #1.5
     }
   }
-  \midi { }
 }
